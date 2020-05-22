@@ -42,3 +42,47 @@ mem_pool: 2
 ==7694== For counts of detected and suppressed errors, rerun with: -v
 ==7694== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 ```
+```
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //main/mem/tests:tests
+-----------------------------------------------------------------------------
+==9985== Memcheck, a memory error detector
+==9985== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
+==9985== Using Valgrind-3.11.0 and LibVEX; rerun with -h for copyright info
+==9985== Command: main/mem/tests/tests
+==9985== 
+mem_pool: 0
+	free avail: 624
+mem_pool: 0
+	free avail: 0
+mem_pool: 1
+	free avail: 624
+mem_pool: 0
+	free avail: 0
+mem_pool: 1
+	free avail: 0
+mem_pool: 2
+	free avail: 624
+==9985== 
+==9985== HEAP SUMMARY:
+==9985==     in use at exit: 72,704 bytes in 1 blocks
+==9985==   total heap usage: 519 allocs, 518 frees, 405,641 bytes allocated
+==9985== 
+==9985== 72,704 bytes in 1 blocks are still reachable in loss record 1 of 1
+==9985==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==9985==    by 0x4EC3EFF: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21)
+==9985==    by 0x40106C9: call_init.part.0 (dl-init.c:72)
+==9985==    by 0x40107DA: call_init (dl-init.c:30)
+==9985==    by 0x40107DA: _dl_init (dl-init.c:120)
+==9985==    by 0x4000C69: ??? (in /lib/x86_64-linux-gnu/ld-2.23.so)
+==9985== 
+==9985== LEAK SUMMARY:
+==9985==    definitely lost: 0 bytes in 0 blocks
+==9985==    indirectly lost: 0 bytes in 0 blocks
+==9985==      possibly lost: 0 bytes in 0 blocks
+==9985==    still reachable: 72,704 bytes in 1 blocks
+==9985==         suppressed: 0 bytes in 0 blocks
+==9985== 
+==9985== For counts of detected and suppressed errors, rerun with: -v
+==9985== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+```
