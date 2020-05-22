@@ -62,3 +62,35 @@ Executing tests from //main/http_stream/tests:tests
 ==7859== For counts of detected and suppressed errors, rerun with: -v
 ==7859== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 ```
+```
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //main/http_stream/tests:tests
+-----------------------------------------------------------------------------
+==15027== Memcheck, a memory error detector
+==15027== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
+==15027== Using Valgrind-3.11.0 and LibVEX; rerun with -h for copyright info
+==15027== Command: main/http_stream/tests/tests
+==15027== 
+==15027== 
+==15027== HEAP SUMMARY:
+==15027==     in use at exit: 72,704 bytes in 1 blocks
+==15027==   total heap usage: 2 allocs, 1 frees, 89,112 bytes allocated
+==15027== 
+==15027== 72,704 bytes in 1 blocks are still reachable in loss record 1 of 1
+==15027==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==15027==    by 0x4EC3EFF: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21)
+==15027==    by 0x40106C9: call_init.part.0 (dl-init.c:72)
+==15027==    by 0x40107DA: call_init (dl-init.c:30)
+==15027==    by 0x40107DA: _dl_init (dl-init.c:120)
+==15027==    by 0x4000C69: ??? (in /lib/x86_64-linux-gnu/ld-2.23.so)
+==15027== 
+==15027== LEAK SUMMARY:
+==15027==    definitely lost: 0 bytes in 0 blocks
+==15027==    indirectly lost: 0 bytes in 0 blocks
+==15027==      possibly lost: 0 bytes in 0 blocks
+==15027==    still reachable: 72,704 bytes in 1 blocks
+==15027==         suppressed: 0 bytes in 0 blocks
+==15027== 
+==15027== For counts of detected and suppressed errors, rerun with: -v
+==15027== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+```
