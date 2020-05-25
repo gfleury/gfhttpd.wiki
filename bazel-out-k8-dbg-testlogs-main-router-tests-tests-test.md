@@ -262,3 +262,47 @@ Executing tests from //main/router/tests:tests
 ==14900== For counts of detected and suppressed errors, rerun with: -v
 ==14900== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
 ```
+```
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //main/router/tests:tests
+-----------------------------------------------------------------------------
+==14955== Memcheck, a memory error detector
+==14955== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
+==14955== Using Valgrind-3.11.0 and LibVEX; rerun with -h for copyright info
+==14955== Command: main/router/tests/tests
+==14955== 
+==14955== 
+==14955== HEAP SUMMARY:
+==14955==     in use at exit: 73,008 bytes in 2 blocks
+==14955==   total heap usage: 2 allocs, 0 frees, 73,008 bytes allocated
+==14955== 
+==14955== 304 bytes in 1 blocks are possibly lost in loss record 1 of 2
+==14955==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14955==    by 0x40138B4: allocate_dtv (dl-tls.c:322)
+==14955==    by 0x40138B4: _dl_allocate_tls (dl-tls.c:539)
+==14955==    by 0x56D126E: allocate_stack (allocatestack.c:588)
+==14955==    by 0x56D126E: pthread_create@@GLIBC_2.2.5 (pthread_create.c:539)
+==14955==    by 0x65FDFD: _cgo_try_pthread_create (gcc_libinit.c:100)
+==14955==    by 0x65FD6F: x_cgo_sys_thread_create (gcc_libinit.c:27)
+==14955==    by 0x47CDF6: _rt0_amd64_lib (src/runtime/asm_amd64.s:56)
+==14955==    by 0x660A3C: __libc_csu_init (in /root/.cache/bazel/_bazel_root/8c069df52082beee3c95ca17836fb8e2/execroot/bazel_study/bazel-out/k8-dbg/bin/main/router/tests/tests)
+==14955==    by 0x59067BE: (below main) (libc-start.c:247)
+==14955== 
+==14955== 72,704 bytes in 1 blocks are still reachable in loss record 2 of 2
+==14955==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14955==    by 0x4EC3EFF: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21)
+==14955==    by 0x40106C9: call_init.part.0 (dl-init.c:72)
+==14955==    by 0x40107DA: call_init (dl-init.c:30)
+==14955==    by 0x40107DA: _dl_init (dl-init.c:120)
+==14955==    by 0x4000C69: ??? (in /lib/x86_64-linux-gnu/ld-2.23.so)
+==14955== 
+==14955== LEAK SUMMARY:
+==14955==    definitely lost: 0 bytes in 0 blocks
+==14955==    indirectly lost: 0 bytes in 0 blocks
+==14955==      possibly lost: 304 bytes in 1 blocks
+==14955==    still reachable: 72,704 bytes in 1 blocks
+==14955==         suppressed: 0 bytes in 0 blocks
+==14955== 
+==14955== For counts of detected and suppressed errors, rerun with: -v
+==14955== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+```
