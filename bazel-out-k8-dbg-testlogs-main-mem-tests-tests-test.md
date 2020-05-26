@@ -502,3 +502,67 @@ mem_pool: 0
 ==7663== For counts of detected and suppressed errors, rerun with: -v
 ==7663== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 ```
+```
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //main/mem/tests:tests
+-----------------------------------------------------------------------------
+==14998== Memcheck, a memory error detector
+==14998== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
+==14998== Using Valgrind-3.11.0 and LibVEX; rerun with -h for copyright info
+==14998== Command: main/mem/tests/tests
+==14998== 
+mem_pool: 0
+	free avail: 624
+mem_pool: 0
+	free avail: 0
+mem_pool: 1
+	free avail: 624
+mem_pool: 0
+	free avail: 0
+mem_pool: 1
+	free avail: 0
+mem_pool: 2
+	free avail: 624
+mem_pool: 0
+	free avail: 262064
+mem_pool: 0
+	free avail: 251904
+mem_pool: 0
+	free avail: 241664
+mem_pool: 0
+	free avail: 221184
+mem_pool: 0
+	free avail: 257024
+mem_pool: 0
+	free avail: 259584
+mem_pool: 0
+	free avail: 260864
+mem_pool: 0
+	free avail: 261504
+mem_pool: 0
+	free avail: 180224
+mem_pool: 0
+	free avail: 98304
+==14998== 
+==14998== HEAP SUMMARY:
+==14998==     in use at exit: 72,704 bytes in 1 blocks
+==14998==   total heap usage: 528 allocs, 527 frees, 2,797,793 bytes allocated
+==14998== 
+==14998== 72,704 bytes in 1 blocks are still reachable in loss record 1 of 1
+==14998==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14998==    by 0x4EC3EFF: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21)
+==14998==    by 0x40106C9: call_init.part.0 (dl-init.c:72)
+==14998==    by 0x40107DA: call_init (dl-init.c:30)
+==14998==    by 0x40107DA: _dl_init (dl-init.c:120)
+==14998==    by 0x4000C69: ??? (in /lib/x86_64-linux-gnu/ld-2.23.so)
+==14998== 
+==14998== LEAK SUMMARY:
+==14998==    definitely lost: 0 bytes in 0 blocks
+==14998==    indirectly lost: 0 bytes in 0 blocks
+==14998==      possibly lost: 0 bytes in 0 blocks
+==14998==    still reachable: 72,704 bytes in 1 blocks
+==14998==         suppressed: 0 bytes in 0 blocks
+==14998== 
+==14998== For counts of detected and suppressed errors, rerun with: -v
+==14998== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+```
