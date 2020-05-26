@@ -394,3 +394,173 @@ Executing tests from //main/router/tests:tests
 ==15037== For counts of detected and suppressed errors, rerun with: -v
 ==15037== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
 ```
+```
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //main/router/tests:tests
+-----------------------------------------------------------------------------
+==14930== Memcheck, a memory error detector
+==14930== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
+==14930== Using Valgrind-3.11.0 and LibVEX; rerun with -h for copyright info
+==14930== Command: main/router/tests/tests
+==14930== 
+Module go_example choosen for /example_mod==14930== Warning: set address range perms: large range [0xb2c7000, 0x2b2c7000) (noaccess)
+==14930== Warning: client switching stacks?  SP change: 0x6ac5df0 --> 0xc0000387d8
+==14930==          to suppress, use: --max-stackframe=824521992680 or greater
+==14930== Warning: client switching stacks?  SP change: 0xc000038780 --> 0x6ac5ec0
+==14930==          to suppress, use: --max-stackframe=824521992384 or greater
+
+==14930== Warning: client switching stacks?  SP change: 0x6ac5ec0 --> 0xc000038780
+==14930==          to suppress, use: --max-stackframe=824521992384 or greater
+==14930==          further instances of this message will not be shown.
+==14930== Thread 2:
+==14930== Conditional jump or move depends on uninitialised value(s)
+==14930==    at 0x4A9C69: runtime.adjustframe (GOROOT/src/runtime/stack.go:545)
+==14930==    by 0x4B4CB1: runtime.gentraceback (GOROOT/src/runtime/traceback.go:334)
+==14930==    by 0x4AA4D2: runtime.copystack (GOROOT/src/runtime/stack.go:888)
+==14930==    by 0x4AA79E: runtime.newstack (GOROOT/src/runtime/stack.go:1043)
+==14930==    by 0x4BE9C3: runtime.morestack (src/runtime/asm_amd64.s:449)
+==14930==    by 0x4BE7A7: runtime.rt0_go (src/runtime/asm_amd64.s:220)
+==14930== 
+==14930== Thread 1:
+==14930== Invalid read of size 32
+==14930==    at 0x46095E: indexbytebody (src/internal/bytealg/indexbyte_amd64.s:124)
+==14930==  Address 0x5ed8410 is 0 bytes inside a block of size 4 alloc'd
+==14930==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x5971489: strdup (strdup.c:42)
+==14930==    by 0x4028BE: main (test_router.c:25)
+==14930== 
+==14930== Conditional jump or move depends on uninitialised value(s)
+==14930==    at 0x6A02CC: main.Go_golang (bridge.go:27)
+==14930== 
+==14930== 
+==14930== HEAP SUMMARY:
+==14930==     in use at exit: 74,549 bytes in 10 blocks
+==14930==   total heap usage: 27 allocs, 17 frees, 100,674 bytes allocated
+==14930== 
+==14930== 4 bytes in 1 blocks are definitely lost in loss record 1 of 10
+==14930==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x5971489: strdup (strdup.c:42)
+==14930==    by 0x4028BE: main (test_router.c:25)
+==14930== 
+==14930== 4 bytes in 1 blocks are definitely lost in loss record 2 of 10
+==14930==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x6A130F: _cgo_62c296287df1_Cfunc__Cmalloc (_cgo_export.c:50)
+==14930==    by 0x4C00F7: runtime.asmcgocall (src/runtime/asm_amd64.s:655)
+==14930==    by 0x1F: ???
+==14930== 
+==14930== 13 bytes in 1 blocks are definitely lost in loss record 3 of 10
+==14930==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x5971489: strdup (strdup.c:42)
+==14930==    by 0x4028AB: main (test_router.c:24)
+==14930== 
+==14930== 304 bytes in 1 blocks are possibly lost in loss record 4 of 10
+==14930==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x40138B4: allocate_dtv (dl-tls.c:322)
+==14930==    by 0x40138B4: _dl_allocate_tls (dl-tls.c:539)
+==14930==    by 0x56D126E: allocate_stack (allocatestack.c:588)
+==14930==    by 0x56D126E: pthread_create@@GLIBC_2.2.5 (pthread_create.c:539)
+==14930==    by 0x6A160D: _cgo_try_pthread_create (gcc_libinit.c:100)
+==14930==    by 0x6A157F: x_cgo_sys_thread_create (gcc_libinit.c:27)
+==14930==    by 0x4BE606: _rt0_amd64_lib (src/runtime/asm_amd64.s:56)
+==14930==    by 0x6A224C: __libc_csu_init (in /root/.cache/bazel/_bazel_root/8c069df52082beee3c95ca17836fb8e2/execroot/bazel_study/bazel-out/k8-dbg/bin/main/router/tests/tests)
+==14930==    by 0x59067BE: (below main) (libc-start.c:247)
+==14930== 
+==14930== 304 bytes in 1 blocks are possibly lost in loss record 5 of 10
+==14930==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x40138B4: allocate_dtv (dl-tls.c:322)
+==14930==    by 0x40138B4: _dl_allocate_tls (dl-tls.c:539)
+==14930==    by 0x56D126E: allocate_stack (allocatestack.c:588)
+==14930==    by 0x56D126E: pthread_create@@GLIBC_2.2.5 (pthread_create.c:539)
+==14930==    by 0x6A160D: _cgo_try_pthread_create (gcc_libinit.c:100)
+==14930==    by 0x6A196D: _cgo_sys_thread_start (gcc_linux_amd64.c:73)
+==14930==    by 0x6A1EFB: x_cgo_thread_start (gcc_util.c:23)
+==14930==    by 0x4C0136: runtime.asmcgocall (src/runtime/asm_amd64.s:685)
+==14930==    by 0x6AC5E1F: ???
+==14930==    by 0x497B12: runtime.newm (GOROOT/src/runtime/proc.go:1732)
+==14930==    by 0x4BD537: runtime.main.func1 (GOROOT/src/runtime/proc.go:134)
+==14930==    by 0x4BE902: runtime.systemstack (src/runtime/asm_amd64.s:370)
+==14930==    by 0x4968FF: ??? (<autogenerated>:1)
+==14930== 
+==14930== 304 bytes in 1 blocks are possibly lost in loss record 6 of 10
+==14930==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x40138B4: allocate_dtv (dl-tls.c:322)
+==14930==    by 0x40138B4: _dl_allocate_tls (dl-tls.c:539)
+==14930==    by 0x56D126E: allocate_stack (allocatestack.c:588)
+==14930==    by 0x56D126E: pthread_create@@GLIBC_2.2.5 (pthread_create.c:539)
+==14930==    by 0x6A160D: _cgo_try_pthread_create (gcc_libinit.c:100)
+==14930==    by 0x6A196D: _cgo_sys_thread_start (gcc_linux_amd64.c:73)
+==14930==    by 0x6A1EFB: x_cgo_thread_start (gcc_util.c:23)
+==14930==    by 0x4C0136: runtime.asmcgocall (src/runtime/asm_amd64.s:685)
+==14930==    by 0x6AC5D6F: ???
+==14930==    by 0x497B12: runtime.newm (GOROOT/src/runtime/proc.go:1732)
+==14930==    by 0x49809B: runtime.startm (GOROOT/src/runtime/proc.go:1869)
+==14930==    by 0x49C2D7: runtime.newproc1 (GOROOT/src/runtime/proc.go:1953)
+==14930==    by 0x4BDC20: runtime.newproc.func1 (GOROOT/src/runtime/proc.go:3381)
+==14930== 
+==14930== 304 bytes in 1 blocks are possibly lost in loss record 7 of 10
+==14930==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x40138B4: allocate_dtv (dl-tls.c:322)
+==14930==    by 0x40138B4: _dl_allocate_tls (dl-tls.c:539)
+==14930==    by 0x56D126E: allocate_stack (allocatestack.c:588)
+==14930==    by 0x56D126E: pthread_create@@GLIBC_2.2.5 (pthread_create.c:539)
+==14930==    by 0x6A160D: _cgo_try_pthread_create (gcc_libinit.c:100)
+==14930==    by 0x6A196D: _cgo_sys_thread_start (gcc_linux_amd64.c:73)
+==14930==    by 0x6A1EFB: x_cgo_thread_start (gcc_util.c:23)
+==14930==    by 0x4C0136: runtime.asmcgocall (src/runtime/asm_amd64.s:685)
+==14930==    by 0x97831F: ???
+==14930==    by 0x497B12: runtime.newm (GOROOT/src/runtime/proc.go:1732)
+==14930==    by 0x49809B: runtime.startm (GOROOT/src/runtime/proc.go:1869)
+==14930==    by 0x4981D3: runtime.handoffp (GOROOT/src/runtime/proc.go:1896)
+==14930==    by 0x4985B5: runtime.stoplockedm (GOROOT/src/runtime/proc.go:1967)
+==14930== 
+==14930== 304 bytes in 1 blocks are possibly lost in loss record 8 of 10
+==14930==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x40138B4: allocate_dtv (dl-tls.c:322)
+==14930==    by 0x40138B4: _dl_allocate_tls (dl-tls.c:539)
+==14930==    by 0x56D126E: allocate_stack (allocatestack.c:588)
+==14930==    by 0x56D126E: pthread_create@@GLIBC_2.2.5 (pthread_create.c:539)
+==14930==    by 0x6A160D: _cgo_try_pthread_create (gcc_libinit.c:100)
+==14930==    by 0x6A196D: _cgo_sys_thread_start (gcc_linux_amd64.c:73)
+==14930==    by 0x6A1EFB: x_cgo_thread_start (gcc_util.c:23)
+==14930==    by 0x4C0136: runtime.asmcgocall (src/runtime/asm_amd64.s:685)
+==14930==    by 0x97831F: ???
+==14930==    by 0x497B12: runtime.newm (GOROOT/src/runtime/proc.go:1732)
+==14930==    by 0x49809B: runtime.startm (GOROOT/src/runtime/proc.go:1869)
+==14930==    by 0x498454: runtime.handoffp (GOROOT/src/runtime/proc.go:1907)
+==14930==    by 0x4985B5: runtime.stoplockedm (GOROOT/src/runtime/proc.go:1967)
+==14930== 
+==14930== 304 bytes in 1 blocks are possibly lost in loss record 9 of 10
+==14930==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x40138B4: allocate_dtv (dl-tls.c:322)
+==14930==    by 0x40138B4: _dl_allocate_tls (dl-tls.c:539)
+==14930==    by 0x56D126E: allocate_stack (allocatestack.c:588)
+==14930==    by 0x56D126E: pthread_create@@GLIBC_2.2.5 (pthread_create.c:539)
+==14930==    by 0x6A160D: _cgo_try_pthread_create (gcc_libinit.c:100)
+==14930==    by 0x6A196D: _cgo_sys_thread_start (gcc_linux_amd64.c:73)
+==14930==    by 0x6A1EFB: x_cgo_thread_start (gcc_util.c:23)
+==14930==    by 0x4C00F7: runtime.asmcgocall (src/runtime/asm_amd64.s:655)
+==14930==    by 0x6AC5EAF: ???
+==14930==    by 0x4BDBA2: runtime.malg.func1 (GOROOT/src/runtime/proc.go:3358)
+==14930==    by 0x4BE902: runtime.systemstack (src/runtime/asm_amd64.s:370)
+==14930==    by 0x4968FF: ??? (<autogenerated>:1)
+==14930==    by 0x4BE7A7: runtime.rt0_go (src/runtime/asm_amd64.s:220)
+==14930== 
+==14930== 72,704 bytes in 1 blocks are still reachable in loss record 10 of 10
+==14930==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14930==    by 0x4EC3EFF: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21)
+==14930==    by 0x40106C9: call_init.part.0 (dl-init.c:72)
+==14930==    by 0x40107DA: call_init (dl-init.c:30)
+==14930==    by 0x40107DA: _dl_init (dl-init.c:120)
+==14930==    by 0x4000C69: ??? (in /lib/x86_64-linux-gnu/ld-2.23.so)
+==14930== 
+==14930== LEAK SUMMARY:
+==14930==    definitely lost: 21 bytes in 3 blocks
+==14930==    indirectly lost: 0 bytes in 0 blocks
+==14930==      possibly lost: 1,824 bytes in 6 blocks
+==14930==    still reachable: 72,704 bytes in 1 blocks
+==14930==         suppressed: 0 bytes in 0 blocks
+==14930== 
+==14930== For counts of detected and suppressed errors, rerun with: -v
+==14930== Use --track-origins=yes to see where uninitialised values come from
+==14930== ERROR SUMMARY: 14 errors from 12 contexts (suppressed: 0 from 0)
+```

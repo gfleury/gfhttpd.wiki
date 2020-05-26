@@ -566,3 +566,67 @@ mem_pool: 0
 ==14998== For counts of detected and suppressed errors, rerun with: -v
 ==14998== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 ```
+```
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //main/mem/tests:tests
+-----------------------------------------------------------------------------
+==7675== Memcheck, a memory error detector
+==7675== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
+==7675== Using Valgrind-3.11.0 and LibVEX; rerun with -h for copyright info
+==7675== Command: main/mem/tests/tests
+==7675== 
+mem_pool: 0
+	free avail: 624
+mem_pool: 0
+	free avail: 0
+mem_pool: 1
+	free avail: 624
+mem_pool: 0
+	free avail: 0
+mem_pool: 1
+	free avail: 0
+mem_pool: 2
+	free avail: 624
+mem_pool: 0
+	free avail: 262064
+mem_pool: 0
+	free avail: 251904
+mem_pool: 0
+	free avail: 241664
+mem_pool: 0
+	free avail: 221184
+mem_pool: 0
+	free avail: 257024
+mem_pool: 0
+	free avail: 259584
+mem_pool: 0
+	free avail: 260864
+mem_pool: 0
+	free avail: 261504
+mem_pool: 0
+	free avail: 180224
+mem_pool: 0
+	free avail: 98304
+==7675== 
+==7675== HEAP SUMMARY:
+==7675==     in use at exit: 72,704 bytes in 1 blocks
+==7675==   total heap usage: 528 allocs, 527 frees, 2,797,793 bytes allocated
+==7675== 
+==7675== 72,704 bytes in 1 blocks are still reachable in loss record 1 of 1
+==7675==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==7675==    by 0x4EC3EFF: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21)
+==7675==    by 0x40106C9: call_init.part.0 (dl-init.c:72)
+==7675==    by 0x40107DA: call_init (dl-init.c:30)
+==7675==    by 0x40107DA: _dl_init (dl-init.c:120)
+==7675==    by 0x4000C69: ??? (in /lib/x86_64-linux-gnu/ld-2.23.so)
+==7675== 
+==7675== LEAK SUMMARY:
+==7675==    definitely lost: 0 bytes in 0 blocks
+==7675==    indirectly lost: 0 bytes in 0 blocks
+==7675==      possibly lost: 0 bytes in 0 blocks
+==7675==    still reachable: 72,704 bytes in 1 blocks
+==7675==         suppressed: 0 bytes in 0 blocks
+==7675== 
+==7675== For counts of detected and suppressed errors, rerun with: -v
+==7675== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+```

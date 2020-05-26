@@ -763,3 +763,88 @@ Configuration item listen_port not found and it's required
 ==14958== For counts of detected and suppressed errors, rerun with: -v
 ==14958== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 ```
+```
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //main/config/tests:tests
+-----------------------------------------------------------------------------
+==14970== Memcheck, a memory error detector
+==14970== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
+==14970== Using Valgrind-3.11.0 and LibVEX; rerun with -h for copyright info
+==14970== Command: main/config/tests/tests
+==14970== 
+Match succeeded at offset 0
+Found remaining substring -  2: test_regex
+Going with - test_regex
+Match succeeded at offset 0
+Found remaining substring -  2: 
+Going with - 
+Match succeeded at offset 0
+Found remaining substring -  2: whateverhappensthisshoudbetheonlyrest
+Going with - whateverhappensthisshoudbetheonlyrest
+Match succeeded at offset 0
+Found remaining substring -  1: /phpmyadmin
+Match succeeded at offset 0
+Found remaining substring -  2: withslash
+Going with - withslash
+Match succeeded at offset 0
+Found remaining substring -  2: withslash/
+Going with - withslash/
+Match succeeded at offset 0
+Found remaining substring -  2: withslash/second_level
+Going with - withslash/second_level
+Match succeeded at offset 0
+Found remaining substring -  2: withslash/second_level/
+Going with - withslash/second_level/
+Match succeeded at offset 0
+Found remaining substring -  2: 
+Going with - 
+Match succeeded at offset 0
+Found remaining substring -  2: ../
+Going with - ../
+Match succeeded at offset 0
+Found remaining substring -  2: /here/
+Going with - /here/
+Match succeeded at offset 0
+Found remaining substring -  2: _something_else/here/
+Going with - _something_else/here/
+Config read: {listen_port: "file.pem",cert_file: "file.pem",key_file: "key.pem",locations:[{location: "/golang", modules: ["go_example", "unexistent_module"]}]}, 147
+Setting listen_port with file.pem
+Setting cert_file with file.pem
+Setting key_file with key.pem
+Location with 2 objets * {location: "/golang", modules: ["go_example", "unexistent_module"]}
+Location is = /golang
+Modules has 2 elements and is = ["go_example", "unexistent_module"]
+Setting locations with [{location: "/golang", modules: ["go_example", "unexistent_module"]}]
+EOF Config file
+Config read: {listen_port: "file.pem",cert_file: "file.pem",key_file: "key.pem",locations:[{location: "/golang", xxsmodules: ["go_example", "unexistent_module"]}]}, 150
+Setting listen_port with file.pem
+Setting cert_file with file.pem
+Setting key_file with key.pem
+Location with 2 objets * {location: "/golang", xxsmodules: ["go_example", "unexistent_module"]}
+Location is = /golang
+Failed to get modules or location for location /golang
+Config read: {key_file: "key.pem",locations:[{location: "/golang", modules: ["go_example", "unexistent_module"]}]}, 101
+Configuration item listen_port not found and it's required
+==14970== 
+==14970== HEAP SUMMARY:
+==14970==     in use at exit: 72,704 bytes in 1 blocks
+==14970==   total heap usage: 152 allocs, 151 frees, 543,131 bytes allocated
+==14970== 
+==14970== 72,704 bytes in 1 blocks are still reachable in loss record 1 of 1
+==14970==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==14970==    by 0x4EC3EFF: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21)
+==14970==    by 0x40106C9: call_init.part.0 (dl-init.c:72)
+==14970==    by 0x40107DA: call_init (dl-init.c:30)
+==14970==    by 0x40107DA: _dl_init (dl-init.c:120)
+==14970==    by 0x4000C69: ??? (in /lib/x86_64-linux-gnu/ld-2.23.so)
+==14970== 
+==14970== LEAK SUMMARY:
+==14970==    definitely lost: 0 bytes in 0 blocks
+==14970==    indirectly lost: 0 bytes in 0 blocks
+==14970==      possibly lost: 0 bytes in 0 blocks
+==14970==    still reachable: 72,704 bytes in 1 blocks
+==14970==         suppressed: 0 bytes in 0 blocks
+==14970== 
+==14970== For counts of detected and suppressed errors, rerun with: -v
+==14970== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+```
